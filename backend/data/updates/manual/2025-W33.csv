@@ -1,0 +1,3 @@
+timestamp,source,key,summary,status,priority,issue_type,assignee,due,created,progress_percent,time_spent_hours,comment
+2025-08-17T23:52:48+05:30,manual,WF-36507,MongoDB upgrade from 6.x to 8.x,In Progress,2-High,Epic,Magesh Sundararajan,,,0,0,hjnb
+2025-08-17T23:52:53+05:30,manual,WF-36336,Adopt scripts to work with RHEL for Gitea & Gitolite,Refining,,Feature,Ganapathi Chidambaram,,,0,0,sds

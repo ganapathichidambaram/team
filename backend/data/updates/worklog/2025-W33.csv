@@ -1,0 +1,2 @@
+timestamp,source,key,summary,status,assignee,progress_percent,time_spent,comment
+2025-08-11T13:30:00-05:00,worklog,SCI-15349,Troubleshooting what happened with IPAAS_AWS_TRIAL_WMINT subscription in Test environment,In Progress,Ganapathi Chidambaram,,30m,

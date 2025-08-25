@@ -1,0 +1,11 @@
+To help me diagnose the 'empty results' issue, it's crucial that I see the debug logs from your backend. Please follow these steps carefully:
+1. Open the file `backend/configs/config.yaml`.
+2. Find the `logging` section.
+3. Change the `level` from `info` to `debug`.
+4. Save the `config.yaml` file.
+5. Stop your running backend process (the one you started with `go run main.go`).
+6. Start your backend again using `go run main.go`.
+7. In your browser, refresh the Updates tab in the frontend.
+8. Copy and paste the *entire* output from your backend's console here.
+
+Without these debug logs, I cannot see what's happening internally in the backend when it tries to fetch updates.

@@ -1,0 +1,83 @@
+server:
+  port: ":8080"
+  host: "localhost"
+  environment: "development"
+
+jira:
+  host: "ibm-middleware.atlassian.net"
+  project_key: "KUB"
+  max_results: 100
+  timeout: 30
+  users:
+    - username: "Gokul.M3@ibm.com"
+      active: true
+    - username: "Ganapathi.Chidambaram@ibm.com"
+      active: true
+  field_names:
+    target_start: "Target start"
+    target_end: "Target end"
+
+cors:
+  allowed_origins:
+    - "http://localhost:3000"
+    - "http://localhost:3001"
+    - "https://yourdomain.com"
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+    - "OPTIONS"
+  allowed_headers:
+    - "Origin"
+    - "Content-Type"
+    - "Authorization"
+    - "X-Requested-With"
+
+queries:
+  features:
+    jql: "project in (KUB, WF) AND issuetype in (Epic, Feature) and (component = 'KUB - Integration' or component = 'BIC') and status not in ('Done', 'Closed', 'Resolved','Completed','Released','Cancelled') and assignee IN ( 'Ganapathi.Chidambaram@ibm.com','mageshnarasimaiah.sundararajan@ibm.com')"
+    fields:
+      - "summary"
+      - "status"
+      - "priority"
+      - "issuetype"
+      - "assignee"
+      - "created"
+      - "updated"
+      - "progress"
+      - "duedate"
+      - "customfield_target_start"
+      - "customfield_target_end"
+
+  user_backlog:
+    jql: "project = KUB AND assignee = %s AND status not in ('Done', 'Closed', 'Resolved','Completed')"
+    fields:
+      - "summary"
+      - "issuetype"
+      - "priority"
+      - "status"
+      - "created"
+      - "updated"
+      - "assignee"
+      - "duedate"
+      - "customfield_target_start"
+      - "customfield_target_end"
+
+  user_activity:
+    jql: "project = KUB AND assignee = %s AND updated >= -%dd"
+    fields:
+      - "summary"
+      - "status"
+      - "priority"
+      - "issuetype"
+      - "updated"
+      - "progress"
+      - "assignee"
+      - "duedate"
+
+
+logging:
+  level: "debug"
+  format: "json"
+  output: "stdout"
